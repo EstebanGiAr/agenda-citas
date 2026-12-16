@@ -1,6 +1,6 @@
 export interface Servicio {
-    id: number;
-    nombre: string;
-    duracion: number;
-    precio: number;
+  id: number;
+  nombre: string;
+  duracion: number;
+  precio: number;
 }
