@@ -2,7 +2,7 @@ import './style.css';
 import { type Servicio } from './tipos';
 import { agregarServicio } from './servicios';
 
-const servicios: Servicio[] = [
+let servicios: Servicio[] = [
   {
     id: 1,
     nombre: 'Corte de cabello',
@@ -13,9 +13,22 @@ const servicios: Servicio[] = [
 
 const nuevaLista = agregarServicio(servicios, { nombre: 'Barba', duracion: 20, precio: 15000 });
 
-console.log(servicios.length); // esperado: 1
-console.log(nuevaLista.length); // esperado: 2
-console.log(nuevaLista[1].id); // esperado: 2
-console.log(servicios === nuevaLista); // esperado: false
+const lista = document.querySelector<HTMLUListElement>('#lista-servicios')!;
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `<h1>Agenda de citas</h1>`;
+const formatoPesos = new Intl.NumberFormat('es-CO', {
+  style: 'currency',
+  currency: 'COP',
+  maximumFractionDigits: 0,
+});
+
+const pintarServicios = (servicios: Servicio[]): void => {
+  lista.replaceChildren(); //Vacía el estante antes de volver a llenarlo
+
+  for (const servicio of servicios) {
+    const li = document.createElement('li');
+    li.textContent = `${servicio.nombre} - ${servicio.duracion} min - ${formatoPesos.format(servicio.precio)} COP`;
+    lista.append(li);
+  }
+};
+
+pintarServicios(nuevaLista);
