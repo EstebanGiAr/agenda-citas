@@ -25,12 +25,23 @@ const formatoPesos = new Intl.NumberFormat('es-CO', {
   maximumFractionDigits: 0,
 });
 
-const pintarServicios = (servicios: Servicio[]): void => {
+const pintarServicios = (serviciosAPintar: Servicio[]): void => {
   lista.replaceChildren(); //Vacía el estante antes de volver a llenarlo
 
-  for (const servicio of servicios) {
+  for (const servicio of serviciosAPintar) {
     const li = document.createElement('li');
     li.textContent = `${servicio.nombre} - ${servicio.duracion} min - ${formatoPesos.format(servicio.precio)} COP`;
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = 'Eliminar Servicio';
+    boton.setAttribute('aria-label', `Eliminar ${servicio.nombre}`);
+
+    boton.addEventListener('click', () => {
+      servicios = eliminarServicio(servicios, servicio.id);
+      pintarServicios(servicios);
+    });
+    li.append(boton);
     lista.append(li);
   }
 };
