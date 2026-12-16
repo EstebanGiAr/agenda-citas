@@ -11,12 +11,6 @@ let servicios: Servicio[] = [
   },
 ];
 
-const prueba = [
-  { id: 1, nombre: 'Corte', duracion: 30, precio: 25000 },
-  { id: 2, nombre: 'Barba', duracion: 20, precio: 15000 },
-  { id: 3, nombre: 'Cejas', duracion: 20, precio: 10000 },
-];
-
 const lista = document.querySelector<HTMLUListElement>('#lista-servicios')!;
 
 const formatoPesos = new Intl.NumberFormat('es-CO', {
@@ -69,7 +63,3 @@ formulario.addEventListener('submit', (evento) => {
 
   inputNombre.focus();
 });
-
-const sinBarba = eliminarServicio(prueba, 2);
-console.log(sinBarba.length); // esperado: 1
-console.log(sinBarba[0].nombre); // esperado: 'Corte'
