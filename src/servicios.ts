@@ -13,3 +13,7 @@ export const agregarServicio = (servicios: Servicio[], datos: Omit<Servicio, 'id
 
   return [...servicios, servicioNuevo];
 };
+
+export const eliminarServicio = (servicios: Servicio[], id: number): Servicio[] => {
+  return servicios.filter((servicio) => servicio.id !== id);
+};
