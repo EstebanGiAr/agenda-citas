@@ -1,13 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>agenda-citas</title>
+    <title>Agenda de citas | Barbería JDH</title>
   </head>
   <body>
-    <div id="app"></div>
+    <!-- Cabecera-->
+    <header>
+      <h1>Barbería JDH</h1>
+    </header>
+    <!-- Contenido principal-->
+    <main>
+      <!-- Seccion 1-->
+      <section>
+        <h2>Agregar Servicio</h2>
+        <form id="form-servicio">
+          <!-- Nombre del Servicio-->
+          <label for="nombre-servicio">Nombre del servicio</label>
+          <input id="nombre-servicio" name="nombre" type="text" required />
+
+          <!-- Duración del Servicio-->
+          <label for="duracion-servicio">Duración (minutos) del servicio</label>
+          <input id="duracion-servicio" name="duracion" type="number" min="20" required />
+
+          <!-- Precio del Servicio-->
+          <label for="precio-servicio">Precio (pesos) del servicio</label>
+          <input id="precio-servicio" name="precio" type="number" min="10000" required />
+
+          <button type="submit">Agregar</button>
+        </form>
+      </section>
+
+      <!-- Sección 2-->
+      <section>
+        <h2>Lista de servicios actuales</h2>
+        <ul id="lista-servicios"></ul>
+      </section>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
