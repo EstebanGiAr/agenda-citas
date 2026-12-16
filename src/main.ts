@@ -11,8 +11,6 @@ let servicios: Servicio[] = [
   },
 ];
 
-const nuevaLista = agregarServicio(servicios, { nombre: 'Barba', duracion: 20, precio: 15000 });
-
 const lista = document.querySelector<HTMLUListElement>('#lista-servicios')!;
 
 const formatoPesos = new Intl.NumberFormat('es-CO', {
@@ -31,4 +29,26 @@ const pintarServicios = (servicios: Servicio[]): void => {
   }
 };
 
-pintarServicios(nuevaLista);
+pintarServicios(servicios);
+
+const formulario = document.querySelector<HTMLFormElement>('#form-servicio')!;
+const inputNombre = document.getElementById('nombre-servicio')!;
+
+formulario.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+
+  const datosForm = new FormData(formulario);
+
+  const datos = {
+    nombre: String(datosForm.get('nombre')),
+    duracion: Number(datosForm.get('duracion')),
+    precio: Number(datosForm.get('precio')),
+  };
+
+  servicios = agregarServicio(servicios, datos);
+  pintarServicios(servicios);
+
+  formulario.reset();
+
+  inputNombre.focus();
+});
