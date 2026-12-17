@@ -1,6 +1,7 @@
 import './style.css';
-import { type Servicio } from './tipos';
-import { agregarServicio, eliminarServicio } from './servicios';
+import type { Servicio, Cita } from './tipos.ts';
+import { agregarServicio, eliminarServicio } from './servicios.ts';
+import { crearCita, eliminarCita } from './citas.ts';
 
 let servicios: Servicio[] = [
   {
@@ -8,6 +9,18 @@ let servicios: Servicio[] = [
     nombre: 'Corte de cabello',
     duracion: 30,
     precio: 25000,
+  },
+];
+
+let citas: Cita[] = [
+  {
+    id: 1231,
+    cliente: 'Esteban',
+    celular: '42323532',
+    servicioId: 2,
+    fecha: '2026-12-23',
+    hora: '13:00',
+    estado: 'confirmada',
   },
 ];
 
@@ -53,6 +66,7 @@ const pintarServicios = (serviciosAPintar: Servicio[]): void => {
       servicios = eliminarServicio(servicios, servicio.id);
       pintarServicios(servicios);
       pintarOpcionesServicio(servicios);
+      pintarCitas(citas);
     });
     li.append(boton);
     lista.append(li);
@@ -81,4 +95,53 @@ formulario.addEventListener('submit', (evento) => {
 
   formulario.reset();
   inputNombre.focus();
+});
+
+const formularioCita = document.querySelector<HTMLFormElement>('#form-cita')!;
+const inputCliente = document.getElementById('cliente-cita')!;
+const listaCitas = document.querySelector<HTMLUListElement>('#lista-citas')!;
+
+const pintarCitas = (CitasAPintar: Cita[]): void => {
+  listaCitas.replaceChildren(); //Vacía el estante antes de volver a llenarlo
+
+  for (const cita of CitasAPintar) {
+    const li = document.createElement('li');
+    const servicio = servicios.find((servicio) => servicio.id === cita.servicioId);
+    const nombreServicio = servicio?.nombre ?? 'Servicio eliminado';
+    li.textContent = `${cita.cliente} - ${cita.celular} - ${nombreServicio} - ${cita.fecha} - ${cita.hora} - ${cita.estado}`;
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = 'Eliminar Cita';
+    boton.setAttribute('aria-label', `Eliminar ${cita.cliente}`);
+
+    boton.addEventListener('click', () => {
+      citas = eliminarCita(citas, cita.id);
+      pintarCitas(citas);
+    });
+    li.append(boton);
+    listaCitas.append(li);
+  }
+};
+
+pintarCitas(citas);
+
+formularioCita.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+
+  const datosForm = new FormData(formularioCita);
+
+  const datos = {
+    cliente: String(datosForm.get('cliente')),
+    celular: String(datosForm.get('celular')),
+    servicioId: Number(datosForm.get('servicioId')),
+    fecha: String(datosForm.get('fecha')),
+    hora: String(datosForm.get('hora')),
+  };
+
+  citas = crearCita(citas, datos);
+  pintarCitas(citas);
+
+  formularioCita.reset();
+  inputCliente.focus();
 });

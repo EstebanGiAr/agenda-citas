@@ -7,3 +7,7 @@ export const crearCita = (citas: Cita[], datos: Omit<Cita, 'id' | 'estado'>): Ci
 
   return [...citas, citaNueva];
 };
+
+export const eliminarCita = (citas: Cita[], id: number): Cita[] => {
+  return citas.filter((cita) => cita.id !== id);
+};
