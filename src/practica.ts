@@ -1,4 +1,5 @@
 import type { Cita } from './tipos';
+import { siguienteId } from './utilidades.ts';
 
 // const datosMascota = { nombre: 'Luna', especie: 'gata' };
 // // 1. Crea `mascota` con id: 3 + los datos
@@ -36,12 +37,19 @@ import type { Cita } from './tipos';
 // const todosMenosDos = clientes.filter((cliente) => cliente.id !== 2);
 // console.log(todosMenosDos);
 
-const cita: Cita = {
-  id: 1231,
-  cliente: 'Esteban',
-  celular: '42323532',
-  servicioId: 2,
-  fecha: '2026-12-23',
-  hora: '13:00',
-  estado: 'confirmada',
-};
+// const cita: Cita = {
+//   id: 1231,
+//   cliente: 'Esteban',
+//   celular: '42323532',
+//   servicioId: 2,
+//   fecha: '2026-12-23',
+//   hora: '13:00',
+//   estado: 'confirmada',
+// };
+
+console.log(siguienteId([{ id: 1 }, { id: 5 }, { id: 3 }])); // 6
+console.log(siguienteId([])); // 1
+console.log(siguienteId([{ id: 2, nombre: 'Barba' }])); // 3 → sirve aunque tenga más cosas
+
+siguienteId([{ nombre: 'Sin id' }]); // ❌ TypeScript tiene que quejarse
+siguienteId([1, 2, 3]); // ❌ también: son números, no objetos con id

@@ -1,13 +1,8 @@
 import type { Cita } from './tipos';
+import { siguienteId } from './utilidades.ts';
 
 export const crearCita = (citas: Cita[], datos: Omit<Cita, 'id' | 'estado'>): Cita[] => {
-  let idMayor = 0;
-  for (const cita of citas) {
-    if (cita.id > idMayor) {
-      idMayor = cita.id;
-    }
-  }
-  const idNuevo = idMayor + 1;
+  const idNuevo = siguienteId(citas);
   const citaNueva: Cita = { id: idNuevo, ...datos, estado: 'pendiente' };
 
   return [...citas, citaNueva];
