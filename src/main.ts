@@ -19,6 +19,24 @@ const formatoPesos = new Intl.NumberFormat('es-CO', {
   maximumFractionDigits: 0,
 });
 
+const select = document.querySelector<HTMLSelectElement>('#servicio-cita')!;
+
+const pintarOpcionesServicio = (opcionesAPintar: Servicio[]): void => {
+  const invitacion = document.createElement('option');
+  invitacion.value = '';
+  invitacion.textContent = `Escoge un servicio`;
+  select.replaceChildren(invitacion);
+
+  for (const opcion of opcionesAPintar) {
+    const option = document.createElement('option');
+    option.value = String(opcion.id);
+    option.textContent = `${opcion.nombre}`;
+    select.append(option);
+  }
+};
+
+pintarOpcionesServicio(servicios);
+
 const pintarServicios = (serviciosAPintar: Servicio[]): void => {
   lista.replaceChildren(); //Vacía el estante antes de volver a llenarlo
 
@@ -34,6 +52,7 @@ const pintarServicios = (serviciosAPintar: Servicio[]): void => {
     boton.addEventListener('click', () => {
       servicios = eliminarServicio(servicios, servicio.id);
       pintarServicios(servicios);
+      pintarOpcionesServicio(servicios);
     });
     li.append(boton);
     lista.append(li);
@@ -58,8 +77,8 @@ formulario.addEventListener('submit', (evento) => {
 
   servicios = agregarServicio(servicios, datos);
   pintarServicios(servicios);
+  pintarOpcionesServicio(servicios);
 
   formulario.reset();
-
   inputNombre.focus();
 });
