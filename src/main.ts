@@ -17,7 +17,7 @@ let citas: Cita[] = [
     id: 1231,
     cliente: 'Esteban',
     celular: '42323532',
-    servicioId: 2,
+    servicioId: 1,
     fecha: '2026-12-23',
     hora: '13:00',
     estado: 'confirmada',
