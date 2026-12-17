@@ -38,6 +38,42 @@
         <h2>Lista de servicios actuales</h2>
         <ul id="lista-servicios"></ul>
       </section>
+
+      <!-- Seccion 3-->
+      <section>
+        <h2>Agendar cita</h2>
+        <form id="form-cita">
+          <!-- Cliente Cita-->
+          <label for="cliente-cita">Nombre</label>
+          <input id="cliente-cita" name="cliente" type="text" required />
+
+          <!-- Celular Cita-->
+          <label for="tel-cita">Teléfono Celular</label>
+          <input id="tel-cita" name="celular" type="tel" required />
+
+          <!-- Servicio de la cita-->
+          <label for="servicio-cita">Servicio que se realizara</label>
+          <select id="servicio-cita" name="servicioId" required>
+            <option value="">Escoge un servicio</option>
+          </select>
+
+          <!-- Fecha de la cita-->
+          <label for="fecha-cita">Fecha de la cita</label>
+          <input id="fecha-cita" name="fecha" type="date" required />
+
+          <!-- Hora de la cita-->
+          <label for="hora-cita">Hora de la cita</label>
+          <input id="hora-cita" name="hora" type="time" required />
+
+          <button type="submit">Agendar</button>
+        </form>
+      </section>
+
+      <!-- Sección 4-->
+      <section>
+        <h2>Citas agendadas</h2>
+        <ul id="lista-citas"></ul>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
